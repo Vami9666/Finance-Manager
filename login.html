@@ -1,0 +1,137 @@
+<html>
+<head>
+    <title> Login Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: url(loginimg.png) no-repeat center center;
+            background-size: cover;
+            width: 100%;
+            
+        }
+
+        .box {
+            width: 400px;
+            height: 360px;
+            border: 2px solid #625d5d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: transparent;
+        }
+
+        h2 {
+            font-size: 1.3em;
+            color: #fff;
+            text-align: center;
+        }
+
+        .inputbox {
+            position: relative;
+            margin: 30px 0;
+            width: 300px;
+            border-bottom: 2px solid #fff;
+        }
+
+        .inputbox label {
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        input:focus ~ label, textarea:focus ~ label {
+            top: -5px;
+        }
+
+        .inputbox input{ 
+            width: 100%;
+            height:30px;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 1.3rem;
+            color:#000;
+        }
+
+        button {
+            width: 109%;
+            height: 45px;
+            border-radius: 40px;
+            background-color: #e6e2e2;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        ::placeholder {
+            color: black;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="alert-info">
+    <div class="box">
+        <form id="loginForm">
+            <center><h1 style="color:orangered;font-family: 'Times New Roman', Times, serif;">Login Form</h1></center>
+            <div class="inputbox">
+                <input type="text" id="phone_number" name="phonenumber" placeholder="Enter Your Mobile Number" maxlength="10" required>
+            </div>
+            <div class="inputbox">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+           </div>
+
+            <label><a href="#" style="color:white; text-decoration: none;"><b> Forgot your password </b></a></label>
+            <br><br>
+  
+            <label><a href="Register.html" style="color:white; text-decoration: none;"><b> Create New Account</b></a></label>
+            <br><br>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</main>
+
+<script>
+    // Event listener for the login form submit action
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevents form from being submitted
+
+        // Getting the phone number and password from the form
+        var phoneNumber = document.getElementById('phone_number').value;
+        var password = document.getElementById('password').value;
+
+        // Check if the entered values are correct
+        if (phoneNumber === '7842371159' && password === 'vamsi') {
+            // Redirecting to the Register page if the credentials are correct
+            window.location.href = 'index.html';
+        } else {
+            // Displaying an alert if the credentials are incorrect
+            alert('Invalid phone number or password');
+        }
+    });
+</script>
+
+</body>
+</html>
